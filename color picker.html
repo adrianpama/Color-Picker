@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        div#textDiv {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-top: 10px;
+        }
+        img {
+            display: block;
+            margin-top: 10px;
+            max-width: 300px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Interactive Page</h2>
+
+    <label for="bgColor">1. Pick background color:</label>
+    <input type="color" id="bgColor">
+    <button onclick="changeBackground()">Change Background</button>
+
+    <br><br>
+
+    <p id="myParagraph">This is a paragraph.</p>
+    <label for="paraColor">2. Pick paragraph color:</label>
+    <input type="color" id="paraColor">
+    <button onclick="changeParagraphColor()">Change Paragraph Color</button>
+
+    <br><br>
+
+    <div id="textDiv">This text will be changed.</div>
+    <input type="text" id="newText" placeholder="Enter new text">
+    <button onclick="changeDivText()">Change Div Text</button>
+
+    <br><br>
+
+    <img id="myImage" src="https://via.placeholder.com/300" alt="Placeholder Image">
+    <input type="text" id="imageURL" placeholder="Enter image URL">
+    <button onclick="replaceImage()">Replace Image</button>
+
+    <script>
+        function changeBackground() {
+            const color = document.getElementById('bgColor').value;
+            document.body.style.backgroundColor = color;
+        }
+
+        function changeParagraphColor() {
+            const color = document.getElementById('paraColor').value;
+            document.getElementById('myParagraph').style.color = color;
+        }
+
+        function changeDivText() {
+            const text = document.getElementById('newText').value;
+            document.getElementById('textDiv').textContent = text;
+        }
+
+        function replaceImage() {
+            const url = document.getElementById('imageURL').value;
+            document.getElementById('myImage').src = url;
+        }
+    </script>
+
+</body>
+</html>
